@@ -1,0 +1,75 @@
+Test H2 configuration
+
+@Configuration
+@Profile("test")
+public class SpringBootH2TestConfig {
+
+    @Autowired
+    private Environment env;
+
+    @Bean
+    @Profile("test")
+    public DataSource dataSource() {
+        DriverManagerDataSource dataSource = new DriverManagerDataSource();
+        dataSource.setDriverClassName("org.h2.Driver");
+        dataSource.setUrl("jdbc:h2:mem:db;DB_CLOSE_DELAY=-1");
+        dataSource.setUsername("sa");
+        dataSource.setPassword("sa");
+
+        return dataSource;
+    }
+
+    @Bean
+    public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
+        LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
+        em.setDataSource(dataSource());
+        em.setPackagesToScan("com.javastart.depositservice.repository");
+        em.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
+        return em;
+    }
+
+    @Bean
+    public JpaTransactionManager transactionManager(final EntityManagerFactory entityManagerFactory) {
+        JpaTransactionManager transactionManager = new JpaTransactionManager();
+        transactionManager.setEntityManagerFactory(entityManagerFactory);
+        return transactionManager;
+    }
+}
+
+app-test yml
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  datasource:
+    url: jdbc:h2:~/test
+    driver-class-name: org.h2.Driver
+#    localhost:8080/h2-console
+server:
+  port: 8080
+
+bootstrap test yml
+eureka:
+  client:
+    enabled: false
+
+
+
+ Deposit request 
+ private static final String REQUEST = "{\n" +
+            "    \"billId\": 1,\n" +
+            "    \"amount\": 3000\n" +
+            "}";
+
+
+Gradle dependecies
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "com.h2database:h2:1.4.199"
+    testImplementation "org.mockito:mockito-core:3.2.4"
+    testImplementation "org.assertj:assertj-core:2.2.0"
+    testImplementation "org.testng:testng:6.9.10"
+    testImplementation "org.jmockit:jmockit:1.49"
+    testImplementation "junit:junit:4.13"
+    testImplementation "org.junit.jupiter:junit-jupiter:5.6.0"
+    testRuntimeOnly "org.junit.vintage:junit-vintage-engine:5.6.0"

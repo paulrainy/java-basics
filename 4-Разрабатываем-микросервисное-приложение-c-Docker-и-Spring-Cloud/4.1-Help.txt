@@ -1,0 +1,154 @@
+bootstrap
+spring:
+  application:
+    name: account-service
+  cloud:
+    config:
+      uri: http://config-service:8001
+      fail-fast: true
+      password: admin
+      username: user
+
+
+
+config-service
+spring:
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/services
+  profiles:
+    active: native
+  security:
+    user:
+      password: admin
+
+server:
+  port: 8001
+
+
+account-service
+spring:
+  jpa:
+    database: POSTGRESQL
+    properties.hibernate.temp.use_jdbc_metadata_defaults: false
+    hibernate:
+      ddl-auto: create
+    properties:
+  datasource:
+    platform: postgres
+    url: jdbc:postgresql://localhost:5432/account_service_database
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+server:
+  servlet:
+    context-path: /accounts
+  port: 8081
+
+
+common properties
+logging:
+  level:
+    org.springframework.security: INFO
+
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 20000
+
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    service-url:
+      defaultZone: http://registry:8761/eureka/
+
+
+
+deposit-service rmq
+rabbitmq:
+    port: 5672
+    host: rabbitmq
+    username: guest
+    password: guest
+    listener:
+      direct:
+        default-requeue-rejected: true
+
+
+notification-service
+server:
+  port: 9999
+
+spring:
+  rabbitmq:
+    port: 5672
+    host: rabbitmq
+    username: guest
+    password: guest
+    listener:
+      direct:
+        default-requeue-rejected: true
+
+
+registry
+server:
+  port: 8761
+
+
+gateway-service
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 20000
+
+ribbon:
+  ReadTimeout: 20000
+  ConnectTimeout: 20000
+
+zuul:
+  ignoredServices: '*'
+  host:
+    connect-timeout-millis: 20000
+    socket-timeout-millis: 20000
+
+  routes:
+    account-service:
+        path: /accounts/**
+        serviceId: account-service
+        stripPrefix: false 
+
+    bill-service:
+        path: /bills/**
+        serviceId: bill-service
+        stripPrefix: false
+
+    deposit-service:
+        path: /deposits/**
+        serviceId: deposit-service
+        stripPrefix: false
+
+server:
+  port: 8989
+
+
+Eureka
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    server:
+      waitTimeInMsWhenSyncEmpty: 0
+  server:
+    peer-node-read-timeout-ms: 100000

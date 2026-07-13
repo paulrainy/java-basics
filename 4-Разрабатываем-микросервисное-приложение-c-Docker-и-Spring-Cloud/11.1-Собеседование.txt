@@ -1,0 +1,187 @@
+byte =
+int = 
+float = 
+short = 
+double = 
+boolean = 
+long = 
+char = 
+
+1.   String a = "ABC";
+     String b = "ABC";
+     String c = new String("ABC").intern();
+     String d = new String("ABC");
+     
+     a == b; 
+     c == d; 
+     b.equals(d); 
+     d == a; 
+     c == b; 
+
+2.Какие бывают exceptions? Дерево наследования excpetions
+
+
+// Memory
+
+3. Как устроена память в джава?
+4. Чем отличается вызов статического метода от нестатического?
+5. Что такое GC roots и какими они бывают?
+
+
+public class A {
+	
+	private String line;
+	private int abc;
+
+
+	//equals
+}
+
+// Collections
+
+6. Расскажите про коллеции в java.
+7. Какую вы бы выбрали реализацию List, ArrayList или LinkedList?
+
+8. Как устроен HashSet?
+9. Чем TreeSet отличатеся от HashSet?
+10. Какие объекты можно добавлять в TreeSet? 
+
+// DB
+
+11. Назовите свойства транзакции (ACID принципы)
+12. Какие бывают уровни изоляции?
+13. Чем Having отличается от Where?
+
+// Spring
+
+Чем Controller отличается от RestController?
+14. Какие бывают scope бинов?
+15. Какие есть способы объявления/конфигурации бинов?
+16. Что такое жизненный цикл бина?
+17. Как отработает жизненный цикл для singletone и prototype бинов?
+18. Расскажи про этапы инициализации spring контекста
+19. Аннотация Transactional, зачем нужна, какие параметры можно задать
+20. Что такое propagation, какие есть значения
+
+Какие данные увидим в базе? Как сделать так что бы data2 оказалась в базе?
+@Service
+public class A {
+
+	@Trtansactional
+	public method1() {
+
+		// save data1
+		method2();
+		// exception
+		// save data3
+	}
+
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
+	public method2() {
+		// save data2
+	}
+}
+
+
+23. Из чего состоит http пакет?
+26. POST vs PUT
+
+
+Какие есть плюсы и минусы у микросервисов?
+
+
+// JPA, Hibeenate
+22. Какие есть два подхода взаимодействия с базой данных?
+23. Что такое JPA, какая самая пополуярная библиотека реализующая JPA?
+24. Какие статусы есть у сущностей в Hibernate?
+25. Проблема N+1 селекта
+
+
+------ Из текстового редактора ------
+
+
+byte = 8
+short = 16 
+int = 32
+long = 64
+  
+float = 32
+double = 64
+  
+char = 16
+  
+boolean = 1, 4
+  
+  String a = "ABC";
+  String b = "ABC".append("DCE");
+  String c = new String("ABC").intern();
+  String d = new String("ABC");
+     
+     a == b; true
+     c == d; false 
+     b.equals(d); true
+     d == a; false
+     c == b; true
+       
+public class A {
+	
+	private String line;
+	private int abc;
+  
+  private static A INSTANCE;
+  
+  private A(){
+  }
+  
+  public static A getInstance(){
+    if(INSTANCE == null){
+    	INSTANCE = new A();
+      return INSTANCE;
+    }
+    return INSTANCE;
+  }
+
+
+  @Override
+	public boolean equals(Object element){
+    
+    if(element == null){
+    	return false;
+    }
+    
+    if(element == this){
+    	return true;
+    }
+    
+    if(this.getClass() != element.getClass())  
+    	return false;
+    
+    A outerObject = (A) element;
+    if(this.line.equals(outerObject.getLine()) && this.abc == outerObject.getAbs()){
+    		return true;
+    }
+    
+    return false;
+  }
+}
+
+Map<byte[], Object> map = new HashMap<>();
+
+
+@Service
+public class A {
+
+	@Trtansactional
+	public method1() {
+
+		// save data1
+		method2();
+		// exception
+		// save data3
+	}
+
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
+	public method2() {
+		// save data2
+	}
+}

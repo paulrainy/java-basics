@@ -1,0 +1,9 @@
+Настройка postgreSQL
+Файл postgresql.conf - примерная локация на windows C:\Program Files\PostgreSQL\8.4\data\postgresql.conf, где 8.4 версия
+Находим listen_addresses (у меня 59 строка) и меняем на listen_addresses = '*'		# what IP address(es) to listen on;
+
+Файл pg_hba.conf находится там же
+добавляем в самый конец строку 
+host    all             all              ::/0                   trust
+
+Если не выходит, можете еще погуглить, в крайнем случае можно использовать h2 в каждом сервисе, они на разных портах и проблем не будет
