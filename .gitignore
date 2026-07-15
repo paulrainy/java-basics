@@ -3,3 +3,4 @@
 *.mp4
 .gradle
 build
+out
